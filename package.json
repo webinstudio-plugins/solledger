@@ -1,0 +1,15 @@
+{
+  "name": "solledger",
+  "version": "1.0.0",
+  "description": "SolLedger — Live Solana Corporate Treasury Stress-Test, Launchpad Survival Study, Sector Narrative Rotation & Embeddable Data Journalism Charts powered by CoinGecko Pro API.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node test/analytics.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

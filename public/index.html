@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF8F3">
+  <meta name="description" content="A live research dispatch on corporate Solana treasuries, launchpad liquidity and sector rotation.">
+  <title>SolLedger — The Solana Data Dispatch</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23151413'/%3E%3Cpath fill='%23faf8f3' d='M9 6h18l-4 5H5zm-4 8h18l4 5H9zm4 8h18l-4 5H5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:ital,wght@0,500;0,600;1,500&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to dispatch</a>
+  <div class="paper">
+    <header class="mast">
+      <div class="mast-row">
+        <a class="brand" href="/" aria-label="SolLedger home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>SolLedger</a>
+        <span class="strap">The Solana<br>Data Dispatch</span>
+        <div class="edition"><span class="signal"></span><span id="edition">Live edition</span><span id="spot"></span></div>
+        <button class="ink-button blink-button" data-blink><span aria-hidden="true">ϟ</span> Preview Solana Blink</button>
+      </div>
+      <nav aria-label="Dispatch sections"><div class="jumps"><a href="#treasury">Treasuries</a><a href="#survival">Launchpads</a><a href="#narratives">Narratives</a><a href="#share">Share &amp; Embed</a></div><a class="source-link" href="#methodology"><span class="source-dot"></span> CoinGecko API</a></nav>
+    </header>
+    <main id="main">
+      <article class="hero">
+        <div class="lead">
+          <div class="kicker"><b>Special report</b><span>Live onchain data journal</span></div>
+          <h1 id="headline">The Solana<br><em>Data Dispatch</em></h1>
+          <p id="dek">Inside corporate SOL treasuries, launchpad liquidity and the sectors trading fastest.</p>
+          <div class="byline"><span class="pen" aria-hidden="true">✎</span> SolLedger Research Desk <span class="byline-rule"></span><span id="article-date">Market research</span></div>
+        </div>
+        <figure class="engraving"><div id="illustration"></div><figcaption><span>Fig. 01</span> Solana ledger, exploded view</figcaption></figure>
+      </article>
+      <div class="feed-status" data-feed-status role="status">Fetching the live edition…</div>
+      <div class="stats">
+        <div><span class="metric-label"><i class="key blue"></i>Corporate SOL held</span><strong id="stat-hold">—</strong><small id="note-hold">Public company treasuries</small></div>
+        <div><span class="metric-label"><i class="key red"></i>Disclosed cost-basis P&amp;L</span><strong id="stat-pnl">—</strong><small id="note-pnl">Against disclosed entry value</small></div>
+        <div><span class="metric-label"><i class="key teal"></i>Fresh launch survival</span><strong id="stat-fresh">—</strong><small id="note-fresh">Pools with ≥$25K liquidity</small></div>
+        <div><span class="metric-label"><i class="key ochre"></i>Top capital velocity sector</span><strong id="stat-sector">—</strong><small id="note-sector">24h volume / market cap</small></div>
+      </div>
+      <section id="treasury">
+        <div class="section-head"><div><div class="section-label"><b>I</b> Corporate treasuries</div><h2>Corporate Solana Treasury Stress-Test</h2></div><div class="section-tools" data-tools="treasury"></div></div>
+        <p class="section-dek" id="treasury-dek">Reprice corporate SOL holdings and see which treasuries fall below their disclosed purchase cost.</p>
+        <div class="treasury-layout">
+          <div class="controls">
+            <h3>SOL price scenario</h3>
+            <label for="price">Price per SOL</label><output id="price-output" for="price">—</output>
+            <input id="price" type="range" min="30" max="300" step="0.01" disabled>
+            <div class="range-limits"><span>$30</span><span>$300</span></div>
+            <div class="presets" id="presets"><button data-price="40">Crash $40</button><button data-price="spot">Live Spot</button><button data-price="120">$120</button><button data-price="breakeven">Breakeven</button><button data-price="250">Bull $250</button></div>
+            <div class="scenario-result"><span>Disclosed unrealized P&amp;L</span><strong id="scenario-pnl">—</strong><small id="scenario-note">At the selected SOL price</small></div>
+          </div>
+          <figure class="plate"><div class="plate-head"><span class="figure-label">Fig. 02 / Treasuries</span><h3>Largest corporate SOL holders</h3><p>Holdings value at the selected price. Vertical ticks mark disclosed purchase costs.</p></div><div class="plot" id="treasuryChart"></div></figure>
+        </div>
+        <div class="table-heading"><h3>Corporate ledger</h3><div class="filters" aria-label="Company filter"><button data-filter="all" aria-pressed="true">All companies</button><button data-filter="disclosed" aria-pressed="false">Disclosed cost basis only</button></div></div>
+        <div class="table-wrap" id="ledger"></div>
+      </section>
+      <section id="survival">
+        <div class="section-head"><div><div class="section-label"><b>II</b> Launchpad liquidity</div><h2>Solana Launchpad Liquidity Survival Study</h2></div><div class="section-tools" data-tools="survival"></div></div>
+        <p class="section-dek" id="survival-dek">How much liquidity remains in the pools captured by CoinGecko’s Solana Megafilter?</p>
+        <div class="study-layout">
+          <figure class="plate"><div class="plate-head"><span class="figure-label">Fig. 03 / Cohorts</span><h3>Liquidity by pool age</h3><p>Share above the reserve threshold, alongside the median pool reserve.</p></div><div id="survivalChart" class="plot"></div></figure>
+          <figure class="plate"><div class="plate-head"><span class="figure-label">Fig. 04 / Venues</span><h3>Liquidity by trading venue</h3><p>Share of sampled pools clearing the same threshold.</p></div><div id="venueChart" class="plot"></div></figure>
+        </div>
+        <div class="table-heading"><h3>Breakout survivors</h3><span>7–30 days old · ranked by 24h volume</span></div><div id="survivors" class="table-wrap"></div>
+      </section>
+      <section id="narratives">
+        <div class="section-head"><div><div class="section-label"><b>III</b> Sector narratives</div><h2>Narrative Rotation &amp; Capital Velocity</h2></div><div class="section-tools" data-tools="sectors"></div></div>
+        <p class="section-dek" id="narrative-dek">Compare each sector’s daily change in market cap with the share of its value traded in a day.</p>
+        <figure class="plate"><div class="plate-head"><span class="figure-label">Fig. 05 / Rotation</span><h3>Where capital turns fastest</h3><p>CoinGecko categories, ranked by 24-hour turnover.</p></div><div id="sectorChart" class="plot"></div></figure>
+        <div class="table-heading"><h3>Sector ledger</h3></div><div id="sectors" class="table-wrap"></div>
+      </section>
+      <section id="share">
+        <div class="section-label"><b>IV</b> Share &amp; embed</div><h2>Publish &amp; Share Studio</h2>
+        <div class="share-layout"><div><div class="table-heading"><h3>Four-post X thread</h3><button data-copy="thread">Copy Full Thread</button></div><ol id="thread"></ol></div>
+          <div><div class="table-heading"><h3>Newsletter brief</h3><button data-copy="markdown">Copy Markdown</button></div><p class="sub">Substack / Ghost · Markdown preview</p><pre id="markdown"></pre><button class="ink-button" data-blink>Preview Solana Blink ↗</button></div></div>
+      </section>
+    </main>
+    <footer><details id="methodology"><summary>Methodology &amp; Live CoinGecko Pro API Provenance</summary>
+      <p>Treasury figures cover reported corporate holdings. Live values use the source valuation. A scenario multiplies holdings by the selected SOL price. Only companies disclosing entry value contribute to the cost-basis calculation.</p>
+      <p>The fresh sample uses the two newest pool pages. The older groups use one volume-ranked page per age band. Venue comparisons also include a reserve-ranked launchpad sample, deduplicated by address. Each group is a separate snapshot, so differences between groups cannot measure attrition over time.</p>
+      <p>Sector figures cover entire CoinGecko categories, which may span chains and overlap. Capital velocity divides 24-hour trading volume by market cap. The daily change measures category market cap.</p>
+      <ul id="provenance"></ul></details><div class="colophon"><a class="footer-brand" href="/">SolLedger</a><a href="https://www.coingecko.com/en/api">Market &amp; onchain data powered by CoinGecko API ↗</a></div></footer>
+  </div>
+  <dialog id="blinkPreview" aria-labelledby="blink-title"><div class="drawer-head"><h2 id="blink-title">Solana Blink</h2><button id="close-blink" aria-label="Close preview">×</button></div><p class="endpoint">GET /api/actions/brief</p><div id="blink-content" aria-live="polite"></div></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
