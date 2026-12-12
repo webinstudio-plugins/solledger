@@ -36,7 +36,8 @@ nav {border-top:1px solid var(--rule);border-bottom:1px solid var(--ink);justify
 nav a {text-decoration:none;font-size:12px;font-weight:600}
 nav a:hover,.section-tools a:hover {text-decoration:underline}
 .jumps {gap:32px}
-.source-link {font-size:11px;color:var(--stone);font-weight:500}.source-dot {margin-right:5px}
+.links {display:flex;align-items:center;gap:24px}
+.source-link {font-size:12px;color:#0f766e;font-weight:700}.source-dot {margin-right:5px}
 .hero {display:grid;grid-template-columns:minmax(0,1.57fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,64px);padding:42px 0 34px}
 .kicker {display:flex;align-items:center;gap:12px;color:var(--stone);font-size:10px}
 .kicker b {background:var(--rust);padding:4px 8px;color:white;letter-spacing:1.25px}
@@ -149,7 +150,7 @@ dialog::backdrop {background:#15141366}.drawer-head {justify-content:space-betwe
   .paper {width:calc(100% - 32px);margin-top:12px}.mast-row {min-height:65px;gap:10px;flex-wrap:wrap;padding:12px 0 8px}.brand {font-size:34px;gap:8px}.brand-mark {width:22px;gap:2px}.brand-mark i {height:4px}
   .strap {font-size:13px;padding-left:10px}.edition {width:100%;order:4;margin-left:0;min-height:15px}
   .blink-button {margin-left:auto;font-size:10px;padding:6px 8px}.blink-button span {font-size:16px}
-  .jumps {width:100%;justify-content:space-between;gap:8px}nav {padding:9px 0}.source-link {display:none}
+  .jumps {width:100%;justify-content:space-between;gap:8px}nav {padding:9px 0;flex-wrap:wrap;gap:10px}.links {width:100%;justify-content:space-between}.source-link {font-size:11.5px}
   .hero {grid-template-columns:1fr;gap:6px;padding:26px 0 16px}.hero h1 {font-size:61px;margin:17px 0 10px}.hero h1.populated {font-size:39px}.kicker {font-size:9px;gap:8px;letter-spacing:.9px}
   #dek {font-size:15px}.byline {margin-top:10px}.engraving {width:min(260px,78%);margin:0 auto}.engraving figcaption {font-size:8px}
   .stats {grid-template-columns:1fr 1fr;padding:0}.stats>div {padding:14px 9px 14px 0}.stats>div:nth-child(even) {padding-left:14px}.stats>div:nth-child(3) {border-left:0}.stats>div:nth-child(n+3) {border-top:1px solid var(--rule)}

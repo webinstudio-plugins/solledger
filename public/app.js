@@ -189,12 +189,17 @@ function overviewTables() {
 
 function scenarioPrice(key) {
   if (key === 'spot') return state.data.treasury.solSpotUsd;
-  if (key === 'breakeven') return state.data.treasury.disclosedSummary.weightedAvgBreakevenSol;
+  if (key === 'breakeven') {
+    const d = state.data.treasury.disclosedSummary;
+    return d.holdingsSol > 0 ? d.entryUsd / d.holdingsSol : 0;
+  }
   return Number(key);
 }
 function renderScenario() {
   const d = state.data.treasury.disclosedSummary, price = state.price;
-  const pnl = d.count ? (state.live ? d.pnlUsd : d.holdingsSol * price - d.entryUsd) : null;
+  const pnl = d.count ? (state.live ? d.pnlUsd : Math.round((d.holdingsSol * price - d.entryUsd) * 100) / 100) : null;
+  byId('price').max = Math.ceil(Math.max(300, d.weightedAvgBreakevenSol, state.data.treasury.solSpotUsd));
+  byId('price').min = Math.floor(Math.min(30, d.weightedAvgBreakevenSol || 30, state.data.treasury.solSpotUsd));
   const underwater = state.live ? d.underwaterCount : state.data.treasury.companies.filter(c => c.costBasisDisclosed && c.holdings*price<c.entryUsd).length;
   byId('price').value = price;
   put('price-output',dollars(price));
@@ -205,7 +210,7 @@ function renderScenario() {
     el.setAttribute('aria-pressed',String(state.live ? key === 'spot' : key !== 'spot' && scenarioPrice(key) === price));
     if (key === 'breakeven') {
       el.disabled = !d.count;
-      el.textContent = d.count ? 'Breakeven ~'+dollars(Math.round(scenarioPrice(key))) : 'Breakeven';
+      el.textContent = d.count ? 'Breakeven '+dollars(scenarioPrice(key)) : 'Breakeven';
     }
   });
   treasuryChart(byId('treasuryChart')); renderLedger();
@@ -238,14 +243,6 @@ function updateSharing() {
   put('markdown',editorial.newsletterMarkdown);
   byId('provenance').innerHTML = provenance.map(p =>
     `<li><code>${esc(p.endpoint)}</code><time datetime="${esc(p.fetchedAt)}">${esc(p.fetchedAt.replace('T',' ').replace('Z',' UTC'))} · ${p.cached ? 'cached' : 'fetched'}</time></li>`).join('');
-  // The dispatch reads both fresh-pool pages but currently timestamps only page one.
-  const newest = provenance.find(p => p.endpoint.includes('sort=pool_created_at_desc') && p.endpoint.endsWith('page=1'));
-  if (newest) {
-    const secondPage = newest.endpoint.replace(/page=1$/, 'page=2');
-    if (!provenance.some(p => p.endpoint === secondPage)) {
-      byId('provenance').insertAdjacentHTML('beforeend','<li><code>'+esc(secondPage)+'</code><small> · Second fresh-pool page. Fetch time unreported.</small></li>');
-    }
-  }
 }
 function renderDispatch() {
   const {editorial:e,market:m,treasury:t,survival:s,narratives:n} = state.data;
@@ -335,7 +332,7 @@ function embedURL(topic) {
   return new URL('/embed?widget='+topic,location.origin).href;
 }
 function embedCode(topic) {
-  const height = {treasury:640,survival:370,sectors:620}[topic];
+  const height = {treasury:690,survival:480,sectors:740}[topic];
   return `<iframe src="${esc(embedURL(topic))}" title="SolLedger — ${topics[topic]}" width="100%" height="${height}" style="border:0" loading="lazy"></iframe>`;
 }
 let blinkRequest = 0;
@@ -348,8 +345,11 @@ async function showBlink() {
     if (action.type !== 'action') throw new Error('Invalid action');
     if (version !== blinkRequest) return;
     const actions = (action.links?.actions||[]).map(a => {
-      const url = new URL(a.href,location.origin);
-      return ['http:','https:'].includes(url.protocol) ? `<a href="${esc(url.href)}" target="_blank" rel="noopener">${esc(a.label)} ↗</a>` : '';
+      const endpoint = new URL(a.href, location.origin);
+      const view = endpoint.searchParams.get('view');
+      const pages = new Map([['treasury','/#treasury'],['survival','/#survival'],['embed',embedURL('treasury')]]);
+      if (endpoint.origin !== location.origin || !pages.has(view)) return '';
+      return `<a href="${esc(pages.get(view))}" target="_blank" rel="noopener">${esc(a.label)} ↗</a>`;
     }).join('');
     byId('blink-content').innerHTML = `<article class="blink-card"><h3>${esc(action.title)}</h3><p>${esc(action.description)}</p>${actions}</article><h3 class="table-heading">Action payload</h3><pre>${esc(JSON.stringify(action,null,2))}</pre>`;
   } catch {
@@ -363,6 +363,7 @@ function initMain() {
     el.innerHTML = `<button data-embed="${topic}">${copyIcon} Copy Embed &lt;iframe&gt;</button><a href="${esc(embedURL(topic))}" target="_blank" rel="noopener">Open Live Embed ↗</a>`;
   });
   byId('price').addEventListener('input',event => selectPrice(event.target.valueAsNumber,false));
+  byId('read-method').addEventListener('click',() => { byId('methodology').open = true; });
   const dialog = byId('blinkPreview');
   byId('close-blink').addEventListener('click',() => dialog.close());
   dialog.addEventListener('close',() => { blinkRequest++; });

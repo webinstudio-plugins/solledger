@@ -23,12 +23,12 @@
         <div class="edition"><span class="signal"></span><span id="edition">Live edition</span><span id="spot"></span></div>
         <button class="ink-button blink-button" data-blink><span aria-hidden="true">ϟ</span> Preview Solana Blink</button>
       </div>
-      <nav aria-label="Dispatch sections"><div class="jumps"><a href="#treasury">Treasuries</a><a href="#survival">Launchpads</a><a href="#narratives">Narratives</a><a href="#share">Share &amp; Embed</a></div><a class="source-link" href="#methodology"><span class="source-dot"></span> CoinGecko API</a></nav>
+      <nav aria-label="Dispatch sections"><div class="jumps"><a href="#treasury">Treasuries</a><a href="#survival">Launchpads</a><a href="#narratives">Narratives</a><a href="#share">Share &amp; Embed</a></div><div class="links"><a href="#methodology" id="read-method">Sources</a><a class="source-link" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer"><span class="source-dot"></span> Powered by CoinGecko API ↗</a></div></nav>
     </header>
     <main id="main">
       <article class="hero">
         <div class="lead">
-          <div class="kicker"><b>Special report</b><span>Live onchain data journal</span></div>
+          <div class="kicker"><b>Special report</b><span>Solana market research</span></div>
           <h1 id="headline">The Solana<br><em>Data Dispatch</em></h1>
           <p id="dek">Inside corporate SOL treasuries, launchpad liquidity and the sectors trading fastest.</p>
           <div class="byline"><span class="pen" aria-hidden="true">✎</span> SolLedger Research Desk <span class="byline-rule"></span><span id="article-date">Market research</span></div>
@@ -39,7 +39,7 @@
       <div class="stats">
         <div><span class="metric-label"><i class="key blue"></i>Corporate SOL held</span><strong id="stat-hold">—</strong><small id="note-hold">Public company treasuries</small></div>
         <div><span class="metric-label"><i class="key red"></i>Disclosed cost-basis P&amp;L</span><strong id="stat-pnl">—</strong><small id="note-pnl">Against disclosed entry value</small></div>
-        <div><span class="metric-label"><i class="key teal"></i>Fresh launch survival</span><strong id="stat-fresh">—</strong><small id="note-fresh">Pools with ≥$25K liquidity</small></div>
+        <div><span class="metric-label"><i class="key teal"></i>Fresh pools above threshold</span><strong id="stat-fresh">—</strong><small id="note-fresh">Pools with ≥$25K liquidity</small></div>
         <div><span class="metric-label"><i class="key ochre"></i>Top capital velocity sector</span><strong id="stat-sector">—</strong><small id="note-sector">24h volume / market cap</small></div>
       </div>
       <section id="treasury">
@@ -60,7 +60,7 @@
         <div class="table-wrap" id="ledger"></div>
       </section>
       <section id="survival">
-        <div class="section-head"><div><div class="section-label"><b>II</b> Launchpad liquidity</div><h2>Solana Launchpad Liquidity Survival Study</h2></div><div class="section-tools" data-tools="survival"></div></div>
+        <div class="section-head"><div><div class="section-label"><b>II</b> Launchpad liquidity</div><h2>How much launchpad liquidity remains?</h2></div><div class="section-tools" data-tools="survival"></div></div>
         <p class="section-dek" id="survival-dek">How much liquidity remains in the pools captured by CoinGecko’s Solana Megafilter?</p>
         <div class="study-layout">
           <figure class="plate"><div class="plate-head"><span class="figure-label">Fig. 03 / Cohorts</span><h3>Liquidity by pool age</h3><p>Share above the reserve threshold, alongside the median pool reserve.</p></div><div id="survivalChart" class="plot"></div></figure>
@@ -81,10 +81,10 @@
       </section>
     </main>
     <footer><details id="methodology"><summary>Methodology &amp; Live CoinGecko Pro API Provenance</summary>
-      <p>Treasury figures cover reported corporate holdings. Live values use the source valuation. A scenario multiplies holdings by the selected SOL price. Only companies disclosing entry value contribute to the cost-basis calculation.</p>
+      <p>Treasury figures cover reported corporate holdings. Live values multiply reported SOL by the current spot price. Scenarios use the selected price. The breakeven calculation uses the unrounded weighted entry price. Only companies disclosing entry value contribute to the cost-basis calculation.</p>
       <p>The fresh sample uses the two newest pool pages. The older groups use one volume-ranked page per age band. Venue comparisons also include a reserve-ranked launchpad sample, deduplicated by address. Each group is a separate snapshot, so differences between groups cannot measure attrition over time.</p>
       <p>Sector figures cover entire CoinGecko categories, which may span chains and overlap. Capital velocity divides 24-hour trading volume by market cap. The daily change measures category market cap.</p>
-      <ul id="provenance"></ul></details><div class="colophon"><a class="footer-brand" href="/">SolLedger</a><a href="https://www.coingecko.com/en/api">Market &amp; onchain data powered by CoinGecko API ↗</a></div></footer>
+      <ul id="provenance"></ul></details><div class="colophon"><a class="footer-brand" href="/">SolLedger</a><a href="https://www.coingecko.com/en/api">Powered by CoinGecko API ↗</a></div></footer>
   </div>
   <dialog id="blinkPreview" aria-labelledby="blink-title"><div class="drawer-head"><h2 id="blink-title">Solana Blink</h2><button id="close-blink" aria-label="Close preview">×</button></div><p class="endpoint">GET /api/actions/brief</p><div id="blink-content" aria-live="polite"></div></dialog>
   <div id="toast" role="status"></div>

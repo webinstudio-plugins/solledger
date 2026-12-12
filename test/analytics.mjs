@@ -51,13 +51,29 @@ const ed = generateEditorialDispatch({
   treasury: tr,
   survival: surv,
   narratives: narr,
-  generatedAt: "2026-12-04T03:00:00Z",
+  generatedAt: "2026-01-15T03:00:00Z",
 });
 assert.equal(ed.xThread.length, 4);
 for (const post of ed.xThread) {
   assert.ok(post.length <= 280, `X post too long (${post.length}): ${post}`);
 }
 
+const repriced = analyzeCorporateTreasuries({
+  total_holdings: 100, total_value_usd: 1,
+  companies: [{ name: "Delta", total_holdings: 100, total_current_value_usd: 1, total_entry_value_usd: 8000 }],
+}, 70);
+assert.equal(repriced.totalValueUsd, 7000);
+assert.equal(repriced.disclosedSummary.pnlUsd, -1000);
+const empty = generateEditorialDispatch({
+  solSpotUsd: 70, solChange24h: 1,
+  treasury: analyzeCorporateTreasuries({},70),
+  survival: analyzeLaunchpadCohorts([], [], [], []),
+  narratives: analyzeNarrativeRotation([]),
+});
+assert.doesNotMatch(JSON.stringify(empty), /NaN|undefined|Infinity/);
+const recent = { address: "a", createdAt: new Date(Date.now() - 60_000).toISOString() };
+const old = { address: "b", createdAt: new Date(Date.now() - 90_000_000).toISOString() };
+assert.equal(analyzeLaunchpadCohorts([recent, recent, old], [], [], []).cohorts.fresh24h.sampleSize, 1);
 console.log("ALL SOLLEDGER ANALYTICS TESTS PASSED:", {
   top1SharePct: tr.top1SharePct,
   breakevenSol: tr.disclosedSummary.weightedAvgBreakevenSol,

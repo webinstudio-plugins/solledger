@@ -1,94 +1,57 @@
-# SolLedger — The Solana Data Dispatch
+# SolLedger
 
-**Live Editorial Data Journal: Corporate Solana Treasury Stress-Test, Launchpad Liquidity Survival Study, Sector Narrative Rotation & Embeddable Charts for Writers.**
+**A live Solana data desk for reporters.** Test what a different SOL price would mean for corporate treasuries, examine launch liquidity and publish a chart with the underlying sources attached.
 
-Built from scratch during **Long Tail: A CoinGecko API × Superteam Solana Hackathon** (*Analytics, Data & Media* track, Dec 2026).
+[Read the dispatch](https://solledger.vercel.app) · [Inspect the JSON](https://solledger.vercel.app/api/dispatch) · [Action manifest](https://solledger.vercel.app/actions.json) · [Powered by CoinGecko API](https://www.coingecko.com/en/api)
 
-- **Live Production App:** https://solledger.vercel.app
-- **Live Embeddable Treasury Chart (`<iframe>`):** https://solledger.vercel.app/embed?widget=treasury
-- **Live Embeddable Launchpad Survival Chart (`<iframe>`):** https://solledger.vercel.app/embed?widget=survival
-- **Live Embeddable Sector Rotation Chart (`<iframe>`):** https://solledger.vercel.app/embed?widget=sectors
-- **Solana Blink Manifest (`/actions.json`):** https://solledger.vercel.app/actions.json
-- **Live Solana Brief Blink API:** https://solledger.vercel.app/api/actions/brief
+Long Tail Hackathon · Superteam × CoinGecko · Analytics, Data & Media
 
----
+![Live SolLedger edition showing the corporate treasury headline and market summary](docs/01_front_page.png)
 
-## Why SolLedger?
+## Follow a finding
 
-Most crypto analytics dashboards dump raw tables without explaining **what the numbers mean** — and screenshots in Substack newsletters or X posts go stale within hours.
+1. Open **Treasuries**. Move the SOL price slider, try **Breakeven** and switch between all firms and those disclosing cost. Click a column twice to compare both sort directions.
+2. Check **Launchpads**. Read the sample size and median reserve next to the share of pools holding at least $25,000.
+3. Compare turnover with market cap change in **Narratives**. A high volume-to-market-cap ratio measures activity. It says nothing by itself about price direction.
+4. Open **Share & Embed**. Copy a post, the four-post thread, newsletter Markdown or one of the live iframes. Copying never publishes anything. **Sources** lists all eight inputs with UTC timestamps and cache state.
 
-**SolLedger** turns live CoinGecko Pro onchain and institutional treasury data into a **shareable editorial data journal** with live self-updating chart embeds:
+## How an edition is built
 
-1. **Corporate Solana Treasury Stress-Test (`24 Public Companies`):** Tracks 18.82M+ SOL held across public corporate treasuries (`3.17%` of supply), transparently distinguishing firms that disclose acquisition cost basis from those that do not. Drag the interactive **SOL Price Scenario Slider (`$30` – `$300`)** to reprice every public treasury live against its cost-basis tick mark.
-2. **Solana Launchpad Liquidity Survival Study (CoinGecko Megafilter):** Compares freshly launched Solana pools (`<24h`) against matured `7–14 day` and `14–30 day` cohorts across venues (`PumpSwap`, `Raydium CLMM`, `Meteora`, `Orca`, `ZeroFi`, etc.) to measure real `$25K+` liquidity survival and surface surviving breakout pools with 1-click Solscan verification.
-3. **Sector Narrative Rotation & Capital Velocity:** Pairs 24h capital turnover (`Vol / MCap %`) against 24h market-cap returns across `Real World Assets (RWA)`, `Tokenized Stocks`, `AI Agents`, `DePIN`, `Solana Memecoins`, `Liquid Staking`, and `Pump.fun Ecosystem`.
-4. **Publish & Share Studio + Live `<iframe>` Embeds + Solana Blinks:** Auto-generates a 100% live-number-grounded 4-post X thread and Markdown newsletter dispatch, provides 3 drop-in self-updating chart embeds for Substack/Ghost/Notion writers, and exposes a live Solana Action / Blink brief at `/api/actions/brief`.
+[The dispatch handler](api/dispatch.js) fetches eight CoinGecko Pro inputs in parallel. [The analytics engine](lib/analytics-engine.js) computes the article, charts and exports from one response. The browser calls same-origin Node routes. The Pro key stays on the server.
 
----
+| Source | Method |
+| --- | --- |
+| `/simple/price` and `/companies/public_treasury/solana` | Reprice reported SOL balances at spot or the scenario price. Only firms with a positive entry value and holdings enter aggregate P&L. Breakeven divides combined entry value by disclosed SOL before rounding for display. |
+| Five Solana `/onchain/pools/megafilter` queries | Two newest pages filtered to the last 24 hours, two older volume-ranked samples and a reserve-ranked launchpad sample. Addresses are deduplicated. These snapshots cannot measure the probability that a given launch survives. |
+| `/coins/categories` | Compare selected categories by 24-hour turnover and market cap change. Categories can overlap and include other chains. |
 
-## Screenshots (Live Production)
+The page refreshes every three minutes while visible. Each widget reads the live edition, independent of your local scenario. [Treasuries](https://solledger.vercel.app/embed?widget=treasury) · [Liquidity](https://solledger.vercel.app/embed?widget=survival) · [Sectors](https://solledger.vercel.app/embed?widget=sectors)
 
-### 1. Front-Page Live Editorial Dispatch
-![SolLedger Front Page](docs/01_front_page.png)
+The [Solana Action](https://solledger.vercel.app/api/actions/brief) serves a live treasury brief. Its POST links open article sections or the treasury widget. No signature or transaction is involved.
 
-### 2. Interactive Corporate Solana Treasury Stress-Test (Holdings vs. Disclosed Purchase Cost Ticks)
-![Corporate Treasury Stress-Test](docs/02_treasury_stress_test.png)
+## Reproduce locally
 
-### 3. Solana Launchpad Liquidity Survival Study & Breakout Survivors
-![Launchpad Survival Study](docs/03_launchpad_survival.png)
+Use Node.js 20+. The tests run offline with fixtures.
 
-### 4. Standalone Self-Updating `<iframe>` Chart Embed for Writers (`/embed?widget=treasury`)
-![Embeddable Live Chart](docs/04_live_embed_chart.png)
-
----
-
-## How CoinGecko API is used
-
-All CoinGecko Pro API requests run strictly **server-side** (`api/*.js` and `lib/coingecko.js`) using `COINGECKO_PRO_API_KEY` from environment variables (never committed to git and never exposed to browser clients). Every live endpoint path and UTC timestamp is listed inside the **Methodology & Provenance** colophon.
-
-| Editorial Module | CoinGecko Pro API Endpoint |
-| :--- | :--- |
-| Live SOL Spot & Market Cap | `GET /simple/price?ids=solana,bitcoin&vs_currencies=usd&include_24hr_change=true&include_market_cap=true` |
-| Public Corporate SOL Treasuries (24 Firms) | `GET /companies/public_treasury/solana` |
-| Fresh Solana Pool Launches (`<24h`, 40 Pools) | `GET /onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&include=dex&page=1..2` |
-| 7–14 Day & 14–30 Day Cohort Survival | `GET /onchain/pools/megafilter?networks=solana&pool_created_hour_min=168..336&sort=h24_volume_usd_desc&include=dex` |
-| Launchpad-Specific Survival (`PumpSwap`, `Raydium LaunchLab`, `Meteora DBC`) | `GET /onchain/pools/megafilter?networks=solana&dexes=pumpswap,pump-fun,raydium-launchlab,meteora-dbc&pool_created_hour_min=168&pool_created_hour_max=720` |
-| Sector Narrative Rotation & Velocity | `GET /coins/categories?order=market_cap_desc` |
-
----
-
-## How Solana is used
-
-1. **Solana Onchain Cohort Analytics (Megafilter):** Continuously audits newly launched and 7–30 day Solana DEX pools across PumpSwap, Raydium CLMM, Meteora, Orca, and launchpads, surfacing onchain buy/sell order flow ratios and direct Solscan pool links.
-2. **Corporate SOL Supply & Concentration Tracking:** Measures institutional corporate SOL holdings as a live percentage of total Solana supply and lets analysts stress-test corporate balance-sheet breakevens across SOL spot scenarios.
-3. **Solana Actions / Blinks (`/actions.json` + `/api/actions/brief`):** Exposes CORS-compliant Solana Actions metadata so today's live Corporate SOL Treasury & Launchpad Dispatch unfurls directly inside Blink-compatible clients.
-
----
-
-## Run Locally in 15 Seconds (Zero External Dependencies)
-
-Requires **Node.js 20+** and a CoinGecko Pro / Analyst API key (no `npm install` needed).
-
-```bash
+```sh
 git clone https://github.com/webinstudio-plugins/solledger.git
 cd solledger
-
-# 1. Copy example env and add your CoinGecko Pro API key
-cp .env.example .env.local
-# Edit .env.local -> set COINGECKO_PRO_API_KEY=your_key
-
-# 2. Run analytics math & X-thread unit tests
 npm test
-
-# 3. Start the server
+cp .env.example .env.local
+# Supply your own CoinGecko Pro key in the ignored file or server environment.
 npm start
-# Open http://127.0.0.1:3103
 ```
 
----
+Visit [localhost:3103](http://127.0.0.1:3103). Vercel routes live in `vercel.json`. Set `COINGECKO_PRO_API_KEY` as a server secret in project settings. Keep credentials out of Git and browser code.
 
-## Attribution & Disclaimer
+## Production views
 
-SolLedger is an analytical data journalism and research publication. Corporate cost-basis figures reflect publicly reported CoinGecko treasury disclosures (`costBasisDisclosed: false` entries are excluded from unrealized P&L aggregates). Nothing on SolLedger is financial advice.
+![Treasury price scenario](docs/02_treasury_stress_test.png)
+![Pool liquidity by age and trading venue](docs/03_launchpad_survival.png)
+![Standalone chart for an article or newsletter](docs/04_live_embed_chart.png)
+<details>
+<summary>Mobile edition</summary>
 
-Market & onchain data powered by [CoinGecko API](https://www.coingecko.com/en/api).
+<img src="docs/05_mobile.png" width="390" alt="SolLedger on a phone">
+
+</details>

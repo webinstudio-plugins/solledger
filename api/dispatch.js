@@ -42,6 +42,7 @@ export default async function handler(req, res) {
     ]);
 
     const solSpotUsd = Number(spotRes.data?.solana?.usd || 0);
+    if (!(solSpotUsd > 0 && Number.isFinite(solSpotUsd))) throw new Error("No valid SOL price.");
     const solChange24h = Number((spotRes.data?.solana?.usd_24h_change || 0).toFixed(2));
     const solMcapUsd = Number(spotRes.data?.solana?.usd_market_cap || 0);
 
@@ -69,7 +70,7 @@ export default async function handler(req, res) {
       generatedAt,
     });
 
-    const host = req.headers?.host || "solledger.vercel.app";
+    const host = /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers?.host) ? req.headers.host : "solledger.vercel.app";
     const proto = host.startsWith("127.0.0.1") || host.startsWith("localhost") ? "http" : "https";
 
     const payload = {
@@ -94,6 +95,7 @@ export default async function handler(req, res) {
         spotRes,
         treasuryRes,
         fresh1Res,
+        fresh2Res,
         cohort7dRes,
         cohort30dRes,
         launchpadsRes,
@@ -107,6 +109,6 @@ export default async function handler(req, res) {
   } catch (err) {
     res.statusCode = 500;
     res.setHeader("Content-Type", "application/json; charset=utf-8");
-    res.end(JSON.stringify({ ok: false, error: err.message }));
+    res.end(JSON.stringify({ ok: false, error: "A complete edition could not be assembled. Please retry." }));
   }
 }

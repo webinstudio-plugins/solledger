@@ -62,9 +62,6 @@ const server = http.createServer(async (req, res) => {
   const ext = path.extname(fullPath);
   res.statusCode = 200;
   res.setHeader("Content-Type", MIME[ext] || "application/octet-stream");
-  if (safePath === "/embed.html") {
-    res.setHeader("X-Frame-Options", "ALLOWALL");
-  }
   res.end(fs.readFileSync(fullPath));
 });
 

@@ -4,21 +4,5 @@
     { "source": "/api/actions/brief", "destination": "/api/actions-brief" },
     { "source": "/api/dispatch", "destination": "/api/dispatch" },
     { "source": "/embed", "destination": "/embed.html" }
-  ],
-  "headers": [
-    {
-      "source": "/(actions\\.json|api/actions/.*)",
-      "headers": [
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Access-Control-Allow-Methods", "value": "GET,POST,OPTIONS" },
-        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, Authorization, Content-Encoding, Accept-Encoding" }
-      ]
-    },
-    {
-      "source": "/embed(.*)",
-      "headers": [
-        { "key": "X-Frame-Options", "value": "ALLOWALL" }
-      ]
-    }
   ]
 }
